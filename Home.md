@@ -27,3 +27,52 @@ The *representation* JSON object defines the following properties:
 - **protocol** protocol of the contentlocation link (mandatory)
 
 Apart from *name*, *description* and *contentlocation*, the value of the properties must comply to predefined "*tags*" defined in the SIM. The allowed values for *contenttype*, *type*, *function* and *protocol* are listed below.
+
+#### Contentype
+MIME Type of the representation (open group which several predefined tags).
+
+| **name**                             | **description**                              |
+|--------------------------------------|----------------------------------------------|
+| application/adrg                     | ADRG (Digitilized Raster Graphics)           |
+| application/agr                      | AGR (ESRI ArcGIS Ascii Grid)                 |
+| application/aib                      | AIB (ARC/INFO Coverages)                     |
+| application/dem                      | DEM (Digital Elevation Model)                |
+| application/dlg                      | DLF (Digital Line Graph)                     |
+| application/drg                      | DRG (Digital raster graphic)                 |
+| application/gml+xml                  | GML (Geography Markup Language)              |
+| application/grb                      | GRIB (GRIdded Binary)                        |
+| application/gzip                     | TAR.GZ (Compressed tar file)                 |
+| application/json                     | JSON (Java Script Object Notation)           |
+| application/ntf                      | NTF (National Imagery Transmission Format)   |
+| application/octet-stream             | unknown or multiple formats                  |
+| application/pdf                      | PDF (Portable Document Format)               |
+| application/sdf                      | SDF (Spatial Data File)                      |
+| application/shp                      | SHP (ESRI Shapefile)                         |
+| application/vnd.geo+json             | GEOJSON (Geo JavaScript Object Notation)     |
+| application/vnd.google-earth.kml+xml | KML (Keyhole Markup Language)                |
+| application/vnd.ms-access            | MDB (MS Access File)                         |
+| application/vnd.ms-excel             | XLS (MS Excel File)                          |
+| application/wkb                      | WKB (Well-known binary)                      |
+| application/wkt                      | WKT (Well-known text)                        |
+| application/x-hdf5                   | HDF5 (hierachical data format)               |
+| application/xhtml+xml                | XHTML (Extensible HyperText Markup Language) |
+| application/xml                      | XML (eXtensible Markup Language)             |
+| application/x-netcdf                 | NETCDF (Network Common Data Form)            |
+| application/x-rar-compressed         | RAR (Compredded Roshal ARchive)              |
+| application/x-tar                    | TAR (Composite tar file)                     |
+| application/zip                      | ZIP (zip archive file format)                |
+| image/ecw                            | ECW (Enhanced Compressed Wavelet)            |
+| image/geotiff                        | GEOTIFF (Tagged Image File Format)           |
+| image/gif                            | GIF (Graphigs Interchange Format)            |
+| image/jp2                            | JP2 (JPEG2000)                               |
+| image/jpeg                           | JPEG (Joint Photographic Experts Group)      |
+| image/png                            | PNG (Portable Network Graphics)              |
+| image/tiff                           | TIFF (Tagged Image File Format)              |
+| image/vnd.dwg                        | DWG (AutoCAD DWG)                            |
+| image/vnd.dxf                        | DXF (AutoCAD DXF)                            |
+| image/x-mrsid                        | MRSID (Multi-Resolution raster format)       |
+| text/csv                             | CSV (Comma Separated Values)                 |
+| text/html                            | HTML (Hypertext Markup Language)             |
+| text/plain                           | TXT (raw, ascii text)                        |
+| text/rtf                             | RTF (Rich Text Format)                       |
+| text/tab-separated-values            | TAB (Tab Separated Values)                   |
