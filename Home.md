@@ -84,4 +84,15 @@ SIP internal type of the representation of the resource (fixed group).
 |-----------------|------------------------------------------------------------------------------------|
 | aggregated data | The representation holds aggregated data of the resource, e.g. average mean values |
 | original data   | The representation holds the original data of the resource                         |
-| preview data    | The representation holds preview data of the resource, e.g. an image               |
+| preview data    | The representation holds preview data of the resource, e.g. an image  or a specific WMS layer             |
+
+####function
+Function that can be performed following the contentLocation link to the resource representation (fixed group, ISO standard codelist).
+
+| **name**            | **description**                                                                                                                        |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| application        | link points to an application (e.g. downloadable exe or Java Webstart rich internet application) which can be used to get the resource |
+| download           | The link will get the dataset. The function of the link is to download a file.                                                         |
+| information        | link provides information about resource                                                                                               |
+| link to order data | The link value is the URL of a web application requiring user interaction to order/request access to the dataset.                      |                          |
+| service            | link is service endpoint                                                                                                               |                                                                                            |
