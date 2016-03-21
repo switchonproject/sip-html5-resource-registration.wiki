@@ -92,7 +92,7 @@ In general *original data* should be used. However, the representation's *type* 
 - **name**: name of the layer, e.g. corine:clc00_c321 Tileserver
 - **contentlocation** WMS getCapabilities URL or TMS URL Template (e.g. http://tl-243.xtr.deltares.nl/tileserver/corine:clc00_c321@EPSG:900913@png/{z}/{x}/{y}.png)
 - **function**: *service*
-- **protocol** either *OGC:WFS-1.0.0-http-get-capabilities* (for WMS) or *WWW:TILESERVER* (for TMS)
+- **protocol** either *OGC:WMS-1.1.1-http-get-capabilities* (for WMS) or *WWW:TILESERVER* (for TMS)
 - **contenttype**: *application/xml* (for WMS) or *image/png* (for TMS)
 
 ####function
