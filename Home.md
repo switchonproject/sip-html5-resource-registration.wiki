@@ -28,7 +28,7 @@ The *representation* JSON object defines the following properties:
 
 Apart from *name*, *description* and *contentlocation*, the value of the properties must comply to predefined "*tags*" defined in the SIM. The allowed values for *contenttype*, *type*, *function* and *protocol* are listed below.
 
-#### Contentype
+#### contentype
 MIME Type of the representation (open group which several predefined tags).
 
 | **name**                             | **description**                              |
@@ -76,3 +76,12 @@ MIME Type of the representation (open group which several predefined tags).
 | text/plain                           | TXT (raw, ascii text)                        |
 | text/rtf                             | RTF (Rich Text Format)                       |
 | text/tab-separated-values            | TAB (Tab Separated Values)                   |
+
+#### type
+SIP internal type of the representation of the resource (fixed group).
+
+| **name**        | **description**                                                                    |
+|-----------------|------------------------------------------------------------------------------------|
+| aggregated data | The representation holds aggregated data of the resource, e.g. average mean values |
+| original data   | The representation holds the original data of the resource                         |
+| preview data    | The representation holds preview data of the resource, e.g. an image               |
