@@ -95,4 +95,33 @@ Function that can be performed following the contentLocation link to the resourc
 | download           | The link will get the dataset. The function of the link is to download a file.                                                         |
 | information        | link provides information about resource                                                                                               |
 | link to order data | The link value is the URL of a web application requiring user interaction to order/request access to the dataset.                      |                          |
-| service            | link is service endpoint                                                                                                               |                                                                                            |
+| service            | link is service endpoint                                                                                                               |    
+
+####protocol 
+Protocol of the service that can be accessed at the contentLocation of the resource representation (open group with several predefined tags from standard ISO codelists).
+
+| **name**                            | **description**                                                                               |
+|-------------------------------------|-----------------------------------------------------------------------------------------------|
+| OGC:CSW                             | OGC Catalogue Service for the Web                                                             |
+| OGC:GML                             | OGC Geography Markup Language                                                                 |
+| OGC:SOS                             | OGC Sensor Observation Service                                                                |
+| OGC:WCS                             | OGC Web Coverage Service                                                                      |
+| OGC:WFS-1.0.0-http-get-capabilities | OGC Web Feature Service, a WFS getcapabilities operation                                      |
+| OGC:WFS-1.0.0-http-get-feature      | OGC Web Feature Service, a WFS getFeature operation                                           |
+| OGC:WMS-1.1.1-http-get-capabilities | OGC Web Map Service                                                                           |
+| OGC:WMS-1.1.1-http-get-map          | OGC Web Map Service, a WMS getMap operation                                                   |
+| OGC:WPS                             | OGC Web Processing Service                                                                    |
+| OPeNDAP:OPeNDAP                     | OPeNDAP root URL                                                                              |
+| OpenSearch1.1                       | OpenSearch template                                                                           |
+| OpenSearch1.1:Description           | OpenSearch description document                                                               |
+| UNIDATA:CDM                         | Common Data Model Remote Web Service                                                          |
+| UNIDATA:CdmRemote                   | Common Data Model index subsetting                                                            |
+| UNIDATA:CdmrFeature                 | Common Data Model coordinate subsetting                                                       |
+| UNIDATA:NCSS                        | NetCDF Subset Service                                                                         |
+| WWW:DOWNLOAD-1.0-ftp--download      | File for download through FTP                                                                 |
+| WWW:DOWNLOAD-1.0-http--download     | Web Address (URL), this is a download URL                                                     |
+| WWW:FORM                            | Web form                                                                                      |
+| WWW:LINK-1.0-http--link             | Web Address (URL), should be used when no further information about the resource is available |
+| WWW:RIA                             | Rich Internet Application (JavaScript/HTML5 application)                                      |
+| WWW:TILESERVER                      | ...                                                                                           |
+
