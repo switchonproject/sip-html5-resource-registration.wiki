@@ -78,16 +78,25 @@ MIME Type of the representation (open group which several predefined tags).
 | text/tab-separated-values            | TAB (Tab Separated Values)                   |
 
 #### type
-SIP internal type of the representation of the resource (fixed group).
+SIP internal type of the representation of the resource (fixed group). 
 
 | **name**        | **description**                                                                    |
 |-----------------|------------------------------------------------------------------------------------|
-| aggregated data | The representation holds aggregated data of the resource, e.g. average mean values |
+| aggregated data | The representation holds aggregated data of the resource |
 | original data   | The representation holds the original data of the resource                         |
-| preview data    | The representation holds preview data of the resource, e.g. an image  or a specific WMS layer             |
+| preview data    | The representation holds preview data of the resource, e.g. an image  or a specific WMS getMap request             |
+
+
+In general *original data* should be used. However, the representation's *type* property is also evaluated by BYOD to show WMS or TMS Layers on the Map Component. If such a WMS or TMS layer is available ([Example](http://switchon.cismet.de/sip-snapshot/#/map/object/307)), an additional representation of the type *aggregated data* can be added to the JSON array. In this case, the following property values must be used:
+
+- **name**: name of the layer, e.g. corine:clc00_c321 Tileserver
+- **contentlocation** WMS getCapabilities URL or TMS URL Template (e.g. http://tl-243.xtr.deltares.nl/tileserver/corine:clc00_c321@EPSG:900913@png/{z}/{x}/{y}.png)
+- **function**: *service*
+- **protocol** either *OGC:WFS-1.0.0-http-get-capabilities* (for WMS) or *WWW:TILESERVER* (for TMS)
+- **contenttype**: *application/xml* (for WMS) or *image/png* (for TMS)
 
 ####function
-Function that can be performed following the contentLocation link to the resource representation (fixed group, ISO standard codelist).
+Function that can be performed following the contentLocation link to the resource representation (fixed group, ISO standard codelist). 
 
 | **name**            | **description**                                                                                                                        |
 |--------------------|----------------------------------------------------------------------------------------------------------------------------------------|
@@ -125,3 +134,6 @@ Protocol of the service that can be accessed at the contentLocation of the resou
 | WWW:RIA                             | Rich Internet Application (JavaScript/HTML5 application)                                      |
 | WWW:TILESERVER                      | ...                                                                                           |
 
+### Examples
+
+## 
