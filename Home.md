@@ -1,6 +1,7 @@
 ## Open Data Registration Tool JSON API
 The Open Data Registration Tool accepts a single query parameter *representations* that has to contain an encoded JSON array of the following format:
 
+```json
     [{
         "name": "name",
         "description": "description",
@@ -10,6 +11,7 @@ The Open Data Registration Tool accepts a single query parameter *representation
         "function": "function",
         "protocol": "protocol"
     }]
+```
 
 A JSON array *representations* array submitted to the Open Data Registration Tool must contain at least one element. Only the values of *contentlocation*, *contenttype* and *function* of the first array element are shown in the Open Data Registration Tool. 
 
@@ -134,6 +136,80 @@ Protocol of the service that can be accessed at the contentLocation of the resou
 | WWW:RIA                             | Rich Internet Application (JavaScript/HTML5 application)                                      |
 | WWW:TILESERVER                      | ...                                                                                           |
 
-### Examples
+### Example
+The following example JSON array defines 4 representations:
+- the main representation (MDB downland)
+- an alternate download representation (ZIP File)
+- another alternate service representation (WFS)
+- an 'aggregated' representation that is used as map layer in BYOD (TMS)
 
-## 
+```json
+[{
+        "name": "ECRINS_lake MS Access file",
+        "type": "original data",
+        "function": "download",
+        "protocol": "WWW:DOWNLOAD-1.0-http--download",
+        "contentlocation": "http://projects.eionet.europa.eu/ecrins/library/hydrography/v1/ecrlakmdb/download/1/EcrLak.mdb",
+        "contenttype": "application/vnd.ms-access"
+    }, {
+        "name": "ECRINS_lake Spatialite file",
+        "type": "original data",
+        "function": "download",
+        "protocol": "WWW:DOWNLOAD-1.0-http--download",
+        "contentlocation": "http://sdi.eea.europa.eu/public/data/eea_v_3035_250_k_ecrins-fec_1990-2006_rev01/EcrFEC_sqlite.zip",
+        "contenttype": "application/zip"
+    }, {
+        "name": "ECRINS_lake WMS",
+        "type": "original data",
+        "function": "service",
+        "protocol": "OGC:WFS-1.0.0-http-get-feature",
+        "contentlocation": "http://tl-243.xtr.deltares.nl/geoserver/ECRINS/wms?service=WFS&version=1.0.0&request=GetCapabilities",
+        "contenttype": "application/xml"
+    }, {
+        "name": "ECRINS:ECRINS_lakes Tileserver",
+        "description": "ECRINS:ECRINS_lakes Tileserver",
+        "type": "aggregated data",
+        "function": "service",
+        "protocol": "WWW:TILESERVER",
+        "contentlocation": "http://tl-243.xtr.deltares.nl/tileserver/ECRINS:ECRINS_lakes@EPSG:900913@png/{z}/{x}/{y}.png",
+        "contenttype": "image/png"
+    }]
+```
+
+The JSON array must be encoded with `encodeURIComponent` before it can be passed via the *representations* query parameter to the Open Data Registration Tool
+
+```
+%5B%7B%0A%20%20%20%20%20%20%20%20%22name%22%3A%20%22ECRINS_lake%20MS%20Access%20file%22%2C%0A%20%20%20%20%20%20%20
+%20%22type%22%3A%20%22original%20data%22%2C%0A%20%20%20%20%20%20%20%20%22function%22%3A%20%22download%22%2C%0A%20
+%20%20%20%20%20%20%20%22protocol%22%3A%20%22WWW%3ADOWNLOAD-1.0-http--download%22%2C%0A%20%20%20%20%20%20%20
+%20%22contentlocation%22%3A%20%22http%3A%2F
+%2Fprojects.eionet.europa.eu%2Fecrins%2Flibrary%2Fhydrography%2Fv1%2Fecrlakmdb%2Fdownload%2F1%2FEcrLak.mdb%22%2C
+%0A%20%20%20%20%20%20%20%20%22contenttype%22%3A%20%22application%2Fvnd.ms-access%22%0A%20%20%20%20%7D%2C%20%7B%0A%20
+%20%20%20%20%20%20%20%22name%22%3A%20%22ECRINS_lake%20Spatialite%20file%22%2C%0A%20%20%20%20%20%20%20%20%22type%22%3A
+%20%22original%20data%22%2C%0A%20%20%20%20%20%20%20%20%22function%22%3A%20%22download%22%2C%0A%20%20%20%20%20%20%20
+%20%22protocol%22%3A%20%22WWW%3ADOWNLOAD-1.0-http--download%22%2C%0A%20%20%20%20%20%20%20%20%22contentlocation%22%3A
+%20%22http%3A%2F%2Fsdi.eea.europa.eu%2Fpublic%2Fdata%2Feea_v_3035_250_k_ecrins-
+fec_1990-2006_rev01%2FEcrFEC_sqlite.zip%22%2C%0A%20%20%20%20%20%20%20%20%22contenttype%22%3A%20%22application%2Fzip
+%22%0A%20%20%20%20%7D%2C%20%7B%0A%20%20%20%20%20%20%20%20%22name%22%3A%20%22ECRINS_lake%20WMS%22%2C%0A%20%20%20%20%20
+%20%20%20%22type%22%3A%20%22original%20data%22%2C%0A%20%20%20%20%20%20%20%20%22function%22%3A%20%22service%22%2C
+%0A%20%20%20%20%20%20%20%20%22protocol%22%3A%20%22OGC%3AWFS-1.0.0-http-get-feature%22%2C%0A%20%20%20%20%20%20%20
+%20%22contentlocation%22%3A%20%22http%3A%2F%2Ftl-
+243.xtr.deltares.nl%2Fgeoserver%2FECRINS%2Fwms%3Fservice%3DWFS%26version%3D1.0.0%26request%3DGetCapabilities%22%2C
+%0A%20%20%20%20%20%20%20%20%22contenttype%22%3A%20%22application%2Fxml%22%0A%20%20%20%20%7D%2C%20%7B%0A%20%20%20
+%20%20%20%20%20%22name%22%3A%20%22ECRINS%3AECRINS_lakes%20Tileserver%22%2C%0A%20%20%20%20%20%20%20%20%22description
+%22%3A%20%22ECRINS%3AECRINS_lakes%20Tileserver%22%2C%0A%20%20%20%20%20%20%20%20%22type%22%3A%20%22aggregated%20data
+%22%2C%0A%20%20%20%20%20%20%20%20%22function%22%3A%20%22service%22%2C%0A%20%20%20%20%20%20%20%20%22protocol%22%3A
+%20%22WWW%3ATILESERVER%22%2C%0A%20%20%20%20%20%20%20%20%22contentlocation%22%3A%20%22http%3A%2F%2Ftl-
+243.xtr.deltares.nl%2Ftileserver%2FECRINS%3AECRINS_lakes%40EPSG%3A900913%40png%2F%7Bz%7D%2F%7Bx%7D%2F%7By%7D.png
+%22%2C%0A%20%20%20%20%20%20%20%20%22contenttype%22%3A%20%22image%2Fpng%22%0A%20%20%20%20%7D%5D
+```
+
+Open Data Registration Tool URL with *representations* query parameter: 
+
+[http://switchon.cismet.de/open-data-registration-snapshot/index.html](http://switchon.cismet.de/open-data-registration-snapshot/index.html#?representations=%5B%7B%0A%20%20%20%20%20%20%20%20%22name%22:%20%22ECRINS_lake%20MS%20Access%20file%22,%0A%20%20%20%20%20%20%20%20%22type%22:%20%22original%20data%22,%0A%20%20%20%20%20%20%20%20%22function%22:%20%22download%22,%0A%20%20%20%20%20%20%20%20%22protocol%22:%20%22WWW:DOWNLOAD-1.0-http--download%22,%0A%20%20%20%20%20%20%20%20%22contentlocation%22:%20%22http:%2F%2Fprojects.eionet.europa.eu%2Fecrins%2Flibrary%2Fhydrography%2Fv1%2Fecrlakmdb%2Fdownload%2F1%2FEcrLak.mdb%22,%0A%20%20%20%20%20%20%20%20%22contenttype%22:%20%22application%2Fvnd.ms-access%22%0A%20%20%20%20%7D,%20%7B%0A%20%20%20%20%20%20%20%20%22name%22:%20%22ECRINS_lake%20Spatialite%20file%22,%0A%20%20%20%20%20%20%20%20%22type%22:%20%22original%20data%22,%0A%20%20%20%20%20%20%20%20%22function%22:%20%22download%22,%0A%20%20%20%20%20%20%20%20%22protocol%22:%20%22WWW:DOWNLOAD-1.0-http--download%22,%0A%20%20%20%20%20%20%20%20%22contentlocation%22:%20%22http:%2F%2Fsdi.eea.europa.eu%2Fpublic%2Fdata%2Feea_v_3035_250_k_ecrins-fec_1990-2006_rev01%2FEcrFEC_sqlite.zip%22,%0A%20%20%20%20%20%20%20%20%22contenttype%22:%20%22application%2Fzip%22%0A%20%20%20%20%7D,%20%7B%0A%20%20%20%20%20%20%20%20%22name%22:%20%22ECRINS_lake%20WMS%22,%0A%20%20%20%20%20%20%20%20%22type%22:%20%22original%20data%22,%0A%20%20%20%20%20%20%20%20%22function%22:%20%22service%22,%0A%20%20%20%20%20%20%20%20%22protocol%22:%20%22OGC:WFS-1.0.0-http-get-feature%22,%0A%20%20%20%20%20%20%20%20%22contentlocation%22:%20%22http:%2F%2Ftl-243.xtr.deltares.nl%2Fgeoserver%2FECRINS%2Fwms%3Fservice%3DWFS%26version%3D1.0.0%26request%3DGetCapabilities%22,%0A%20%20%20%20%20%20%20%20%22contenttype%22:%20%22application%2Fxml%22%0A%20%20%20%20%7D,%20%7B%0A%20%20%20%20%20%20%20%20%22name%22:%20%22ECRINS:ECRINS_lakes%20Tileserver%22,%0A%20%20%20%20%20%20%20%20%22description%22:%20%22ECRINS:ECRINS_lakes%20Tileserver%22,%0A%20%20%20%20%20%20%20%20%22type%22:%20%22aggregated%20data%22,%0A%20%20%20%20%20%20%20%20%22function%22:%20%22service%22,%0A%20%20%20%20%20%20%20%20%22protocol%22:%20%22WWW:TILESERVER%22,%0A%20%20%20%20%20%20%20%20%22contentlocation%22:%20%22http:%2F%2Ftl-243.xtr.deltares.nl%2Ftileserver%2FECRINS:ECRINS_lakes@EPSG:900913@png%2F%7Bz%7D%2F%7Bx%7D%2F%7By%7D.png%22,%0A%20%20%20%20%20%20%20%20%22contenttype%22:%20%22image%2Fpng%22%0A%20%20%20%20%7D%5D)
+
+Resource with 4 representations in BYOD: 
+
+http://switchon.cismet.de/sip-snapshot/#/resource/11978
+
+
