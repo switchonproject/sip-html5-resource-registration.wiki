@@ -9,11 +9,12 @@ The Open Data Registration Tool accepts a single query parameter *representation
         "contenttype": "contenttype",
         "type": "type",
         "function": "function",
-        "protocol": "protocol"
+        "protocol": "protocol",
+        "uploadmessage": "uploadmessage"
     }]
 ```
 
-A JSON array *representations* array submitted to the Open Data Registration Tool must contain at least one element. Only the values of *contentlocation*, *contenttype* and *function* of the first array element are shown in the Open Data Registration Tool. 
+A JSON array *representations* array submitted to the Open Data Registration Tool must contain at least one element. Only the values of *contentlocation*, *contenttype* and *function* of the **first** array element are shown in the Open Data Registration Tool. 
 
 ### Specification
 The *representation* JSON object is a description of the “physical” representation of a dataset. This is in line with the specification of SWITCH-ON's [Standard Information Model for Meta-Data](https://switchonproject.github.io/cids-custom-switchon-server/assets/D2_6_FINAL_270614.pdf) (SIM): A resource (dataset) may have different representations. For example, a dataset may be available in different formats (WMS, WSF, downloadable SHP File) or an aggregated representation of the data for enabling preview and search functionality may exist.
@@ -23,14 +24,17 @@ The *representation* JSON object defines the following properties:
 - **name** name of the representation (mandatory)
 - **description** description of the representation (optional)
 - **contentlocation** URI (link) of the representation (mandatory)
-- **contenttype** content type of the representation (mandatory)
+- **contenttype** content type (MIME Type) of the representation (mandatory)
 - **type** type of the representation (mandatory)
 - **function** function of the contentlocation link (mandatory)
 - **protocol** protocol of the contentlocation link (mandatory)
+- **uploadmessage** processing instructions evaluated by the SIP Backend when resource meta-data is uploaded (optional)
 
-Apart from *name*, *description* and *contentlocation*, the value of the properties must comply to predefined "*tags*" defined in the SIM. The allowed values for *contenttype*, *type*, *function* and *protocol* are listed below.
+#### Allowed Tags
 
-#### contentype
+Apart from *name*, *description*, *contentlocation* and *uploadmessage*, the value of the properties must comply to predefined "*tags*" defined in the SIM. The allowed values for *contenttype*, *type*, *function* and *protocol* are listed below.
+
+##### contentype
 MIME Type of the representation (open group which several predefined tags).
 
 | **name**                             | **description**                              |
@@ -79,7 +83,7 @@ MIME Type of the representation (open group which several predefined tags).
 | text/rtf                             | RTF (Rich Text Format)                       |
 | text/tab-separated-values            | TAB (Tab Separated Values)                   |
 
-#### type
+##### type
 SIP internal type of the representation of the resource (fixed group). 
 
 | **name**        | **description**                                                                    |
@@ -89,7 +93,7 @@ SIP internal type of the representation of the resource (fixed group).
 | preview data    | The representation holds preview data of the resource, e.g. an image  or a specific WMS getMap request             |
 
 
-In general *original data* should be used. However, the representation's *type* property is also evaluated by BYOD to show WMS or TMS Layers on the Map Component. If such a WMS or TMS layer is available ([Example](http://switchon.cismet.de/sip-snapshot/#/map/object/307)), an additional representation of the type *aggregated data* can be added to the JSON array. In this case, the following property values must be used:
+In general *original data* should be used. However, the representation's *type* property is also evaluated by BYOD to show WMS or TMS (WMTS) Layers on the Map Component. If such a WMS or TMS layer is available ([Example](http://switchon.cismet.de/sip-snapshot/#/map/object/307)), an additional representation of the type *aggregated data* can be added to the JSON array. In this case, the following property values must be used:
 
 - **name**: name of the layer, e.g. corine:clc00_c321 Tileserver
 - **contentlocation** WMS getCapabilities URL or TMS URL Template (e.g. http://tl-243.xtr.deltares.nl/tileserver/corine:clc00_c321@EPSG:900913@png/{z}/{x}/{y}.png)
@@ -97,7 +101,7 @@ In general *original data* should be used. However, the representation's *type* 
 - **protocol** either *OGC:WMS-1.1.1-http-get-capabilities* (for WMS) or *WWW:TILESERVER* (for TMS)
 - **contenttype**: *application/xml* (for WMS) or *image/png* (for TMS)
 
-####function
+#####function
 Function that can be performed following the contentLocation link to the resource representation (fixed group, ISO standard codelist). 
 
 | **name**            | **description**                                                                                                                        |
@@ -108,7 +112,7 @@ Function that can be performed following the contentLocation link to the resourc
 | link to order data | The link value is the URL of a web application requiring user interaction to order/request access to the dataset.                      |                          |
 | service            | link is service endpoint                                                                                                               |    
 
-####protocol 
+#####protocol 
 Protocol of the service that can be accessed at the contentLocation of the resource representation (open group with several predefined tags from standard ISO codelists).
 
 | **name**                            | **description**                                                                               |
@@ -135,6 +139,9 @@ Protocol of the service that can be accessed at the contentLocation of the resou
 | WWW:LINK-1.0-http--link             | Web Address (URL), should be used when no further information about the resource is available |
 | WWW:RIA                             | Rich Internet Application (JavaScript/HTML5 application)                                      |
 | WWW:TILESERVER                      | ...                                                                                           |
+
+####Processing Instructions (uploadmessage)
+The optional property *uploadmessage* may contain a processing instruction that is evaluated by the [SIP Backend](https://github.com/switchonproject/cids-custom-switchon-server) when the resource meta-data is uploaded to SIP Meta-Data Repository. Please refer to the documentation of [Processing Instructions](https://github.com/switchonproject/cids-custom-switchon-server/wiki/Processing-Instructions) for more information and examples.
 
 ### Example
 The following example JSON array defines 4 representations:
